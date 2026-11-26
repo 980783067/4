@@ -1,0 +1,1 @@
+{"title":"钢球自由落体","shots":[{"profile":"earth-drop","law":"牛顿第二定律，近地面恒定重力，静止空气二次阻力","reason":"标准钢密度和近似阻力系数，首次触地前，慢放展示，不包含碰撞","zh":"钢球受重力和空气阻力下落，画面慢放。","en":"Gravity and air drag act on the falling steel sphere. Slow-motion visualization.","parameters":{"radius_m":0.05,"height_m":0.6}}],"unsupported":[]}

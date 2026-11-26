@@ -3,7 +3,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
 if [[ $# -lt 1 ]]; then echo "用法: $0 '视频主题' [--smoke]"; exit 2; fi
-if [[ "$1" == "--auto-science" ]]; then
+if [[ "$1" == "--auto-science" || "$1" == "--world" ]]; then
     shift
     exec nice -n 10 python3 "$ROOT/realism/science_v4/dispatch.py" "$@"
 fi

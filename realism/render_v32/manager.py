@@ -39,13 +39,16 @@ def wait_resources(d,state,save):
   r=resources(d);state['resources']=r
   if not blocked(r):return r
   state['status']='waiting_resources';save();time.sleep(15)
-def render_frames(scene,d,width,height,frames,fps,samples,preview=False,limit=None,engine='CYCLES',source_frames=None):
+def render_frames(scene,d,width,height,frames,fps,samples,preview=False,limit=None,engine='CYCLES',source_frames=None,source_map=None):
  scene=Path(scene).resolve();d=Path(d).resolve();d.mkdir(parents=True,exist_ok=True)
  if not preview and (width,height,fps,samples,engine)!=(1080,1920,30,128,'CYCLES'):raise ValueError('正式渲染要求1080x1920/30FPS/128采样/Cycles')
  spec=dict(scene_sha256=digest(scene),width=width,height=height,frames=frames,fps=fps,samples=samples,engine=engine,preview=preview)
  if source_frames is not None:
   if not isinstance(source_frames,int) or source_frames<1:raise ValueError('无效源帧数量')
   spec['source_frames']=source_frames
+ if source_map is not None:
+  if len(source_map)!=frames or any(type(x)!=int or not 1<=x<=(source_frames or frames) for x in source_map) or source_map!=sorted(source_map):raise ValueError('无效变速映射')
+  spec['source_map']=source_map
  statefile=d/'queue.json';state=json.loads(statefile.read_text()) if statefile.exists() else dict(spec=spec,done={},attempts={},status='queued')
  if state['spec']!=spec:raise RuntimeError('场景或参数改变，禁止混用旧帧')
  def save():state['updated']=time.strftime('%Y-%m-%d %H:%M:%S');atomic(statefile,state)
@@ -68,8 +71,8 @@ def render_frames(scene,d,width,height,frames,fps,samples,preview=False,limit=No
      state['status']='rendering';state['current_frame']=n;state['attempts'][k]=state['attempts'].get(k,0)+1;save()
      tmp.unlink(missing_ok=True)
      # 固定真实渲染参数；不改变仿真缓存及原场景内容。
-     source_n=n if source_frames is None else 1+round((source_frames-1)*(n-1)/max(1,frames-1))
-     expr=f"import bpy; s=bpy.context.scene; s.render.engine={engine!r}; s.render.resolution_x={width}; s.render.resolution_y={height}; s.render.resolution_percentage=100; s.render.fps={fps}; s.render.fps_base=1; s.render.threads_mode='FIXED'; s.render.threads=1; s.render.image_settings.file_format='PNG'; s.cycles.samples={samples}; s.cycles.use_adaptive_sampling={preview!r}; s.frame_set({source_n}); s.render.filepath={str(tmp)!r}; bpy.ops.render.render(write_still=True)"
+     source_n=source_map[n-1] if source_map is not None else n if source_frames is None else 1+round((source_frames-1)*(n-1)/max(1,frames-1))
+     expr=f"import bpy; s=bpy.context.scene; s.render.engine={engine!r}; s.render.resolution_x={width}; s.render.resolution_y={height}; s.render.resolution_percentage=100; s.render.fps={fps}; s.render.fps_base=1; s.render.threads_mode='FIXED'; s.render.threads=1; s.render.image_settings.file_format='PNG'; s.cycles.samples={samples}; s.cycles.use_adaptive_sampling={preview!r}; s.frame_set({source_n}); markers=[m for m in s.timeline_markers if m.camera and m.frame<={source_n}]; s.camera=max(markers,key=lambda m:m.frame).camera if markers else s.camera; s.view_settings.exposure=float(s.camera.get('v2_exposure',s.view_settings.exposure)); s.render.filepath={str(tmp)!r}; bpy.ops.render.render(write_still=True)"
      with (d/'worker.log').open('a') as log:
       print('FRAME',n,'ATTEMPT',attempt,flush=True,file=log)
       proc=subprocess.Popen(['/usr/bin/nice','-n','19',str(BLENDER),'-b',str(scene),'-t','1','--python-exit-code','1','--python-expr',expr],stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
@@ -102,6 +105,6 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('directory');p.add_argument('--status',action='store_true');p.add_argument('--limit',type=int);a=p.parse_args()
  d=Path(a.directory);q=json.loads((d/'queue.json').read_text())
  if a.status:print(json.dumps(q,ensure_ascii=False,indent=2));return
- s=q['spec'];render_frames(d/'scene.blend',d,s['width'],s['height'],s['frames'],s['fps'],s['samples'],s['preview'],a.limit,s['engine'],s.get('source_frames'))
+ s=q['spec'];render_frames(d/'scene.blend',d,s['width'],s['height'],s['frames'],s['fps'],s['samples'],s['preview'],a.limit,s['engine'],s.get('source_frames'),s.get('source_map'))
 if __name__=='__main__':main()
 

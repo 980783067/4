@@ -1,7 +1,6 @@
-import os
 # V3.0 后端：保留旧求解接口，禁止失败后静默降级
 from pathlib import Path
-import json,subprocess,math,shutil,hashlib
+import json,subprocess,math,shutil,hashlib,os
 ROOT=Path(__file__).resolve().parent
 BLENDER=Path(os.environ.get('BLENDER_BIN',str(Path.home()/'Applications/Blender.app/Contents/MacOS/Blender')))
 def render(manifest,out,w,h,frames,preview=False,smoke=False):
@@ -22,7 +21,9 @@ def render(manifest,out,w,h,frames,preview=False,smoke=False):
   if (d/'queue.json').exists():raise RuntimeError('检查点缺少原场景，禁止覆盖')
   with (d/'cycles.log').open('a') as log:
    subprocess.run(['/usr/bin/nice','-n','19',str(BLENDER),'-b','-t','1','--python-exit-code','1','--python',str(ROOT/'scene.py'),'--',str(cp)],stdout=log,stderr=subprocess.STDOUT,check=True,timeout=900)
- state=render_frames(d/'scene.blend',d,rw,rh,actual,rate,cfg['samples'],preview or smoke)
+ from realism.auto_camera.unified import prepare as direct_camera
+ directed,camera_report=direct_camera(d/'scene.blend',d,manifest)
+ state=render_frames(directed,d,rw,rh,actual,rate,cfg['samples'],preview or smoke)
  if state['status']!='verified':raise RuntimeError('渲染尚未完成')
  images=sorted(d.glob('frame-*.png'));assert len(images)==actual
  mapping=json.loads((d/'mapping.json').read_text())
@@ -37,6 +38,7 @@ def render(manifest,out,w,h,frames,preview=False,smoke=False):
  v=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height,avg_frame_rate,nb_frames','-of','json',str(out)]))['streams'][0]
  if (v['width'],v['height'],v['avg_frame_rate'],int(v['nb_frames']))!=(w,h,'30/1',frames):raise RuntimeError('视频编码尺寸、帧率或帧数异常')
  report=dict(engine=mapping['engine'],backend='Blender Cycles CPU',mapping=mapping['mapping'],source_fps=rate,source_resolution=f'{rw}x{rh}',samples=cfg['samples'],native_render=not (smoke or preview),rendered_frames=actual,distinct_frames=len(hashes),preview=preview or smoke,scene=str(d/'scene.blend'),manifest_sha256=hashlib.sha256(Path(manifest).read_bytes()).hexdigest())
+ report['camera_unified']=camera_report
  (d/'report.json').write_text(json.dumps(report,indent=2))
  # 保留帧直到成片通过验收；可由显式清理命令释放。
  return report

@@ -1,36 +1,48 @@
-# ConcatStudio · Science Video Studio V4.1
+# ConcatStudio · 科学视频自动制作系统
 
-面向科学科普的本地 AI 视频制作流水线：Codex 编导 → 工况规划 → 专业求解器 → 数值校验 → Blender Cycles/Three.js → 中文配音与英文字幕 → Concat 剪辑 → FFmpeg 质检。
+开源科学视频生产流水线：V5.2 数字物理实验室 + V4 自主摄影师（研发预览）。
 
-## 当前状态
-macOS Intel 上验证了 RC 参数化求解、悬臂梁参数化求解、Codex 自动规划及低清渲染基础链路。V4.1 完整视频端到端及其他平台尚未验收。除RC和铝梁外其余工况为固定基准，独立镜头不等于多物理场耦合。数值验证不等于全部解说的事实核验。
+## 完整流程
 
-## 完整工具清单
+主题 → Codex 编导及中英分镜 → 白名单工况选择 → 真实数值求解 → 数值校验与数据清单 → Blender 三维场景 → 自主摄影、构图与曝光试拍 → Codex 图像质量审查及限次重拍 → Cycles 渲染 → Edge-TTS 中文配音与逐句英文字幕 → Concat 剪辑合成 → FFmpeg 解码、时长、规格及音量检查 → MP4。
 
-V4.1统一调度22个受限工况，包含CalculiX、OpenFOAM、Taichi、自研六种模型和Blender内置物理/建模。Project Chrono 未验收。参见 [完整工具清单](docs/TOOLS.md) 和 [历史数值验收](docs/verified-advanced.json)。
+普通主题支持 Blender/Three.js 分镜。科学路线不允许伪造求解或静默降级。渲染检查点可恢复，物理数据与摄影衍生场景分开存储。
+
+## 工况与状态
+
+- 28 种调度工况共享原生几何/数值可视化两条摄影入口；清单见 [摄影覆盖](realism/auto_camera/coverage-unified.json)。
+- V5.0 落体、V5.1 回弹和滑动、V5.2 三维周期流、一维热弹性双向耦合和一维连续体损伤，见各模块 README。
+- 自主摄影师包含全源帧取景、曝光统计、模型审查、有限重拍及钢球跟拍；未达标拒绝成片。
+- 过去低清基础流水线曾验收通过；此次统一摄影更新仅确认路由、数值及试拍反馈，完整视频和全部工况逐项摄影尚未通过验收。正式1080×1920原生30FPS及全新电脑亦未验收。
+- 标量、场与粒子数据的三维可视化不是实拍；各独立模型有明确假设，数值检查不等于科学解说全面核实或电影级画质。
 
 ## 安装
-需要 Python 3.12、Node.js、FFmpeg/FFprobe、Codex CLI（自行登录）、Blender 3.6、Concat（自行从官方来源获取）、Chrome（Three.js 分支）。Edge-TTS 默认需要网络。
+
+需要 Python 3.12、Node.js、FFmpeg/FFprobe、Codex CLI（自行登录）、Blender 3.6、Concat（从官方获取）、Chrome（Three.js 路线）。首次安装参考 [SETUP](docs/SETUP.md)；[工具清单](docs/TOOLS.md)。
 
 ```bash
-python3 -m pip install -r requirements.txt
+git clone https://github.com/980783067/4.git concatstudio
+cd concatstudio
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 npm ci
 ```
 
-设置 BLENDER_BIN 和 CONCAT_BIN 为可执行文件路径，默认使用 ~/Applications 下的应用。科学工具使用独立 conda-forge 环境，详见 docs/SETUP.md；不随仓库分发第三方二进制、模型、环境或素材。
+设置 BLENDER_BIN、CONCAT_BIN 指定本机程序路径。科学求解器按需独立安装，素材需自行获取。Codex 图像审查会向服务提交当前任务试拍 PNG；Edge-TTS 默认也需要联网。纯离线不是默认模式。
 
 ## 使用
 
 ```bash
-./create-video.sh --auto-science "3V、2kΩ、1μF的理想RC电容充电" --plan-only
-./create-video.sh --auto-science "3V、2kΩ、1μF的理想RC电容充电" --solve-only
-./create-video.sh --auto-science "3V、2kΩ、1μF的理想RC电容充电" --smoke
+./create-video.sh --world "钢球自由落体" --plan-only
+./create-video.sh --world --plan-file realism/world_v5/test-plan.json --solve-only
+./create-video.sh --world --plan-file realism/world_v5/test-plan.json --smoke
+./create-video.sh --world --plan-file realism/world_v52/test-plan.json --solve-only
 python3 studio.py --resume output/任务目录
 ```
 
-正式渲染不加预览参数。模型不支持时停止，不自动降级。配置与数据留存于 jobs/ 和 output/。
+--smoke 为低清低源帧率预览，不代表真实30FPS渲染；正式模式不加预览参数。任务保存在 jobs/ 和 output/。新摄影版本需新建任务，不混用旧渲染检查点。模型或摄影失败会停止并记录报告。
 
 ## 许可证
-本仓库自有源码采用 MIT；第三方工具及其资产遵循各自许可证，不属于本仓库授权范围。
 
-V4.1新增14个工况已通过本机求解基准，完整视频及全新电脑仍未验收。详见 [V4.1](realism/science_v41/README.md)。
+本仓库自有源码采用 MIT；第三方应用、求解器、模型和素材保留其各自许可，不随本仓库授权或分发。未包含账号、凭据、私人任务、渲染缓存或第三方二进制。

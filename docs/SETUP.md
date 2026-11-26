@@ -32,3 +32,6 @@ OpenFOAM v2406 自行安装，设置 OPENFOAM_BASHRC 指向发行版的 etc/bash
 Project Chrono 的 Python 接口尚未验证，不自动安装或调度。Blender 内置物理无需安装独立引擎；运行各验收脚本前需准备素材，参阅模板与 realism_lib.py。
 
 V4.1自动调度可使用上述独立环境；OpenFOAM可设 OPENFOAM_BASHRC，macOS v2406挂载卷优先使用直接二进制。Blender物理依赖 realism/assets/hdri/studio_small_03_1k.hdr（从Poly Haven获取CC0 HDRI），安装后自行放置。
+
+## V5.2 / 自主摄影 V4
+主 Python 环境还需 scipy（requirements.txt 已列出）。Blender 内部使用其自带 bpy 与 NumPy。Codex 需支持图像输入、JSON schema 输出；未登录或视觉服务失败时摄影闸门会停止，不降低评分标准。试拍图会提交给 Codex。科学求解器仍按前述方式自行安装。正式视频需大量 CPU、磁盘与时间，目前主要验证环境为 Intel macOS。

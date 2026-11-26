@@ -1,0 +1,1 @@
+{"title":"户外钢球碰撞回弹","shots":[{"profile":"outdoor-bounce","law":"恒定重力与法向恢复系数","reason":"理想刚体，恢复系数假设，不含形变及空气阻力，慢放","zh":"钢球落地回弹，慢放示意。","en":"Idealized steel ball bounce, slow motion.","parameters":{"radius_m":0.06,"height_m":0.35,"restitution":0.65}}],"unsupported":[]}

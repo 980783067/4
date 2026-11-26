@@ -27,3 +27,6 @@ Codex CLI、Python、Node.js、Three.js、Puppeteer、Chrome、Blender、Concat�
 详细验收指标见 verified-advanced.json；这些是历史本机报告，并非干净安装后的新测试。
 
 上述自研及Blender内置模块也已纳入V4.1固定工况调度。
+
+## V5.x 与摄影 V4 新增
+Python RK4、解析事件求解、NumPy 谱法及 SciPy ODE/AT2 数值模型；Nishita 天空与程序化 PBR；Codex 图像输入质检、自主跟拍及曝光反馈。28 项工况详见 realism/auto_camera/coverage-unified.json；全量摄影和成片尚未完成实测。

@@ -119,7 +119,16 @@ def render_native(manifest,out,w,h,frames,preview=False,smoke=False):
  n=max(2,math.ceil(frames*rate/30)) if (smoke or preview) else frames
  rw,rh=(180,320) if smoke else (270,480) if preview else (w,h)
  scene=manifest.parent/j['file'];samples=2 if smoke else 4 if preview else 128
- state=render_frames(scene,d,rw,rh,n,rate,samples,preview or smoke,source_frames=j['source_frames'])
+ camera_plan=j['checks'].get('camera_v2');mapping=None
+ if camera_plan:
+  from realism.auto_camera.events import source_map
+  if camera_plan['status']!='verified':raise RuntimeError('自主摄影质检不合格')
+  if camera_plan.get('vision_required') and camera_plan.get('vision_status')!='verified':raise RuntimeError('V3视觉审查未通过')
+  n=max(n,len(camera_plan['shots']))
+  mapping=source_map(camera_plan,n)
+ from realism.auto_camera.unified import prepare as direct_camera
+ scene,camera_report=direct_camera(scene,d,manifest)
+ state=render_frames(scene,d,rw,rh,n,rate,samples,preview or smoke,source_frames=j['source_frames'],source_map=mapping)
  if state['status']!='verified':raise RuntimeError('native render incomplete')
  hashes={digest(f) for f in d.glob('frame-*.png')}
  if not j['static'] and n>1 and len(hashes)<2:raise RuntimeError('科学几何采样无画面变化')
@@ -128,4 +137,6 @@ def render_native(manifest,out,w,h,frames,preview=False,smoke=False):
  v=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height,avg_frame_rate,nb_frames','-of','json',str(out)]))['streams'][0]
  assert (v['width'],v['height'],v['avg_frame_rate'],int(v['nb_frames']))==(w,h,'30/1',frames)
  rep=dict(engine=j['engine'],backend='Cycles sampled solver geometry',source_fps=rate,simulation_samples=j['source_frames'],rendered_frames=n,distinct_frames=len(hashes),preview=smoke or preview,mapping=j['checks']['display'],scene=str(scene))
+ rep['camera_unified']=camera_report
+ if camera_plan:rep.update(camera_v2=camera_plan,source_map=mapping)
  atomic(d/'report.json',rep);return rep
