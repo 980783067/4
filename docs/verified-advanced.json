@@ -1,0 +1,101 @@
+{
+  "scope": "Historical local benchmark reports, not independent rerun on clean clone",
+  "tools": [
+    {
+      "tool": "CalculiX",
+      "status": "verified",
+      "model": null,
+      "metrics": {
+        "displacement_m": 4.761905e-06,
+        "analytic_m": 4.7619047619047615e-06,
+        "absolute_error_m": 2.3809523807155923e-13,
+        "stress_expected_pa": 1000000.0
+      }
+    },
+    {
+      "tool": "OpenFOAM",
+      "status": "verified",
+      "model": null,
+      "metrics": {
+        "solver": "icoFoam v2406",
+        "cells": 400,
+        "final_time_s": 0.5,
+        "saved_fields": 5,
+        "max_cell_speed_m_s": 0.8526671462436952
+      }
+    },
+    {
+      "tool": "Taichi",
+      "status": "verified",
+      "model": null,
+      "metrics": {
+        "particles": 256,
+        "z_m": 0.7741687500000005,
+        "analytic_m": 0.7741687500000001,
+        "absolute_error_m": 4.440892098500626e-16
+      }
+    },
+    {
+      "tool": "Blender Soft Body",
+      "status": "verified",
+      "model": "Blender Soft Body mass-spring thin sheet with fixed edge; qualitative elasticity, not FEM.",
+      "metrics": {}
+    },
+    {
+      "tool": "Geometry Nodes",
+      "status": "verified",
+      "model": "Geometry Nodes procedural structure, not a heat-transfer solver.",
+      "metrics": {}
+    },
+    {
+      "tool": "Bullet",
+      "status": "verified",
+      "model": null,
+      "metrics": {
+        "metrics": {
+          "low_friction_dx_m": 1.4800405502319336,
+          "high_friction_dx_m": 0.00023347139358520508,
+          "rebound_m": 0.30791355669498444,
+          "inertia_velocity_1_m_s": 3.4970319271087646,
+          "inertia_velocity_2_m_s": 3.4812265634536743
+        }
+      }
+    },
+    {
+      "tool": "Cloth",
+      "status": "verified",
+      "model": null,
+      "metrics": {
+        "metrics": {
+          "initial_z_span_m": 0.001999974250793457,
+          "final_z_span_m": 0.7523642778396606
+        }
+      }
+    },
+    {
+      "tool": "Mantaflow",
+      "status": "verified",
+      "model": null,
+      "metrics": {
+        "metrics": {
+          "mesh_vertices": [
+            [
+              1,
+              1080
+            ],
+            [
+              10,
+              1064
+            ],
+            [
+              20,
+              3450
+            ]
+          ],
+          "cache_files": 63
+        }
+      }
+    }
+  ],
+  "chrono": "Python import pychrono failed; not verified"
+}

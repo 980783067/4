@@ -1,0 +1,299 @@
+{
+  "scope": "Local solver benchmark, not full video rendering verification",
+  "results": [
+    {
+      "profile": "calculix",
+      "model": "uniaxial displacement versus quasi-static load fraction",
+      "checks": {
+        "max_abs_error_m": 2.3809523807155923e-13,
+        "displacement_m": 4.761905e-06
+      },
+      "status": "benchmark_passed"
+    },
+    {
+      "profile": "openfoam",
+      "model": "OpenFOAM cavity speed magnitude, field height is illustrative",
+      "checks": {
+        "status": "verified",
+        "solver": "icoFoam v2406",
+        "cells": 400,
+        "final_time_s": 0.5,
+        "saved_fields": 5,
+        "max_cell_speed_m_s": 0.8526671462436952
+      },
+      "status": "benchmark_passed"
+    },
+    {
+      "profile": "taichi",
+      "model": "gravity trajectory; point markers",
+      "checks": {
+        "status": "verified",
+        "particles": 256,
+        "z_m": 0.7741687500000005,
+        "analytic_m": 0.7741687500000001,
+        "absolute_error_m": 4.440892098500626e-16
+      },
+      "status": "benchmark_passed"
+    },
+    {
+      "profile": "fourier",
+      "model": "1D Fourier diffusion, fixed boundary temperature",
+      "checks": {
+        "status": "verified",
+        "model": "1D Fourier diffusion, fixed boundary temperature",
+        "alpha_m2_s": 0.00011,
+        "time_s": 727.2727272727273,
+        "max_error_K": 0.0033028209145982146
+      },
+      "status": "benchmark_passed"
+    },
+    {
+      "profile": "electrostatic",
+      "model": "2D electrostatic Laplace equation; no magnetic or time-dependent Maxwell field",
+      "checks": {
+        "status": "verified",
+        "model": "2D electrostatic Laplace equation; no magnetic or time-dependent Maxwell field",
+        "voltage_V": 100.0,
+        "gap_m": 0.1,
+        "max_field_error_V_m": 2.0308470993768424e-05,
+        "iterations": 11931
+      },
+      "status": "benchmark_passed"
+    },
+    {
+      "profile": "biot-savart",
+      "model": "magnetostatic Biot-Savart circular loop; not transient Maxwell waves",
+      "checks": {
+        "status": "verified",
+        "model": "magnetostatic Biot-Savart circular loop; not transient Maxwell waves",
+        "current_A": 2.0,
+        "radius_m": 0.05,
+        "centre_B_T": 2.51327412287182e-05,
+        "max_error_T": 2.710505431213761e-19
+      },
+      "status": "benchmark_passed"
+    },
+    {
+      "profile": "snell",
+      "model": "Snell and Fresnel, lossless planar dielectric",
+      "checks": {
+        "status": "verified",
+        "model": "Snell and Fresnel, lossless planar dielectric",
+        "angle_30_deg": 19.471220634490688,
+        "critical_angle_deg": 41.810314895778596,
+        "tir_at_50_deg": true
+      },
+      "status": "benchmark_passed"
+    },
+    {
+      "profile": "fracture",
+      "model": "quasistatic brittle spring chain; conceptual fracture, not continuum crack prediction",
+      "checks": {
+        "status": "verified",
+        "model": "quasistatic brittle spring chain; conceptual fracture, not continuum crack prediction",
+        "break_bond": 5,
+        "critical_displacement_m": 0.065,
+        "sampled_break_displacement_m": 0.065
+      },
+      "status": "benchmark_passed"
+    },
+    {
+      "profile": "euler",
+      "model": "1D Euler finite volume Rusanov; Sod dimensionless shock tube",
+      "checks": {
+        "status": "verified",
+        "model": "1D Euler finite volume Rusanov; Sod dimensionless shock tube",
+        "cells": 400,
+        "time": 0.2,
+        "conservation_residual": 2.220446049250313e-16,
+        "star_pressure": 0.3031130320437887,
+        "star_velocity": 0.9274108580163913,
+        "reference_pressure": 0.30313,
+        "reference_velocity": 0.92745
+      },
+      "status": "benchmark_passed"
+    },
+    {
+      "profile": "bullet",
+      "model": "Bullet rigid-body; Coulomb friction coefficients illustrative; restitution numerical, not measured.",
+      "checks": {
+        "model": "Bullet rigid-body; Coulomb friction coefficients illustrative; restitution numerical, not measured.",
+        "checks": {
+          "low_friction_dx": 1.4800405502319336,
+          "high_friction_dx": 0.00023347139358520508,
+          "rebound_m": 0.30791355669498444
+        },
+        "source_frames": 16,
+        "simulation_frames": 75,
+        "simulation_fps": 30,
+        "sampled_frames": [
+          1,
+          6,
+          11,
+          16,
+          21,
+          26,
+          31,
+          36,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75
+        ],
+        "display": "sampled solver geometry; no interpolated physics"
+      },
+      "status": "benchmark_passed"
+    },
+    {
+      "profile": "cloth",
+      "model": "Blender cloth mass-spring approximation; fabric parameters illustrative.",
+      "checks": {
+        "model": "Blender cloth mass-spring approximation; fabric parameters illustrative.",
+        "checks": {
+          "final_z_span_m": 0.7522733807563782
+        },
+        "source_frames": 16,
+        "simulation_frames": 75,
+        "simulation_fps": 30,
+        "sampled_frames": [
+          1,
+          6,
+          11,
+          16,
+          21,
+          26,
+          31,
+          36,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75
+        ],
+        "display": "sampled solver geometry; no interpolated physics"
+      },
+      "status": "benchmark_passed"
+    },
+    {
+      "profile": "mantaflow",
+      "model": "Mantaflow liquid; resolution 24 for acceptance; no experimental fluid calibration.",
+      "checks": {
+        "model": "Mantaflow liquid; resolution 24 for acceptance; no experimental fluid calibration.",
+        "checks": {
+          "mesh_vertices": [
+            [
+              1,
+              1080
+            ],
+            [
+              10,
+              1064
+            ],
+            [
+              20,
+              3450
+            ]
+          ]
+        },
+        "source_frames": 16,
+        "simulation_frames": 20,
+        "simulation_fps": 30,
+        "sampled_frames": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          19,
+          20
+        ],
+        "display": "sampled solver geometry; no interpolated physics"
+      },
+      "status": "benchmark_passed"
+    },
+    {
+      "profile": "soft-body",
+      "model": "Blender Soft Body mass-spring thin sheet with fixed edge; qualitative elasticity, not FEM.",
+      "checks": {
+        "model": "Blender Soft Body mass-spring thin sheet with fixed edge; qualitative elasticity, not FEM.",
+        "checks": {
+          "samples": [
+            [
+              1,
+              0.887999951839447,
+              0.8999999761581421
+            ],
+            [
+              22,
+              0.625288724899292,
+              0.9106164574623108
+            ],
+            [
+              45,
+              0.5292277336120605,
+              0.8999999761581421
+            ]
+          ]
+        },
+        "source_frames": 16,
+        "simulation_frames": 45,
+        "simulation_fps": 30,
+        "sampled_frames": [
+          1,
+          4,
+          7,
+          10,
+          13,
+          16,
+          19,
+          22,
+          24,
+          27,
+          30,
+          33,
+          36,
+          39,
+          42,
+          45
+        ],
+        "display": "sampled solver geometry; no interpolated physics"
+      },
+      "status": "benchmark_passed"
+    },
+    {
+      "profile": "geometry-nodes",
+      "model": "Geometry Nodes procedural structure, not a heat-transfer solver.",
+      "checks": {
+        "model": "Geometry Nodes procedural structure, not a heat-transfer solver.",
+        "checks": {
+          "vertices": 96,
+          "faces": 72
+        },
+        "source_frames": 1,
+        "simulation_frames": 1,
+        "simulation_fps": 30,
+        "sampled_frames": [
+          1
+        ],
+        "display": "sampled solver geometry; no interpolated physics"
+      },
+      "status": "benchmark_passed"
+    }
+  ]
+}

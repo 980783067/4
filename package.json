@@ -1,0 +1,16 @@
+{
+  "name": "concatstudio",
+  "version": "4.1.0",
+  "description": "AI scientific video pipeline",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "puppeteer-core": "25.19.0",
+    "three": "0.187.0"
+  }
+}

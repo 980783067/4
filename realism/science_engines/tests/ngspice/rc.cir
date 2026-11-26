@@ -1,0 +1,12 @@
+RC transient verification
+V1 in 0 PULSE(0 5 0 1n 1n 100m 200m)
+R1 in out 1k
+C1 out 0 1u
+.control
+set wr_vecnames
+set wr_singlescale
+tran 10u 5m
+wrdata rc.dat v(out)
+quit
+.endc
+.end

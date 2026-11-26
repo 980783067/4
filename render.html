@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#101b28;overflow:hidden}</style>
+<script type="module">
+import * as THREE from './node_modules/three/build/three.module.js';
+const q=new URLSearchParams(location.search);
+const w=+q.get('w'),h=+q.get('h');
+const module=await import(q.get('scene'));
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(w,h);renderer.setPixelRatio(1);
+renderer.shadowMap.enabled=true;
+document.body.appendChild(renderer.domElement);
+const {scene,camera,update}=module.createScene(THREE,w,h);
+window.drawFrame=(t)=>{update(t);renderer.render(scene,camera);return renderer.domElement.toDataURL('image/jpeg',0.91);};
+</script>
