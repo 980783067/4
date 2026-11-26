@@ -33,3 +33,5 @@ realism/advanced/tests/openfoam-cavity/
 *.frd
 *.sta
 *.cvg
+
+.local/

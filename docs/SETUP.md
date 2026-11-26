@@ -1,3 +1,14 @@
+# 一键安装与环境检查
+
+- `bash install.sh`：默认 full，尽可能补齐所有可自动安装的依赖。
+- `bash install.sh --core`：核心 Python、Node、FFmpeg、Blender、Codex CLI、HDRI。
+- `bash install.sh --check`：只读检查，不安装。
+- `--no-brew`：不调用 Homebrew；如需要可提供 `MICROMAMBA_BIN`。
+- Concat、Chrome、Elmer、OpenFOAM 以及 Codex 登录保留人工步骤。安装器不会绕过登录或许可，也不自动安装 Homebrew。
+- 并发安装由目录锁阻止；异常中断后确认无安装进程再清除 .local/install.lock。现有 conda 环境不覆盖；若环境不完整，请自行修复或移走后重跑。
+- `BLENDER_BIN`、`CONCAT_BIN`、`CHROME_BIN` 可覆盖默认发现路径。
+- 安装器目前只支持 macOS，完整新机器安装及全部求解器组合尚未验收。Blender 3.6.23 是兼容现有场景 API 的旧版本，不是最新安全维护版。
+
 # 科学依赖
 以下是已有环境布局，安装命令为参考，干净机器尚未验收。先安装 micromamba，按需要逐个创建，不必全部安装。
 

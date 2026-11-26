@@ -2,6 +2,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
+source "$ROOT/scripts/env.sh"
 if [[ $# -lt 1 ]]; then echo "用法: $0 '视频主题' [--smoke]"; exit 2; fi
 if [[ "$1" == "--auto-science" || "$1" == "--world" ]]; then
     shift
